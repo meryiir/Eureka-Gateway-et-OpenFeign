@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: r1
+              uri: "lb://SERVICE-CLIENT"
+              predicates:
+                - Path=/clients/**

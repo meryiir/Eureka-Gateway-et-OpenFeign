@@ -1,0 +1,40 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: r1
+              uri: "lb://SERVICE-CLIENT"
+              predicates:
+                - Path=/clients/**
+            - id: r2
+              uri: "lb://SERVICE-CLIENT"
+              predicates:
+                - Path=/client/**
+            - id: r3
+              uri: "lb://SERVICE-CLIENT"
+              predicates:
+                - Path=/SERVICE-CLIENT/**
+              filters:
+                - name: RewritePath
+                  args:
+                    regexp: "'/SERVICE-CLIENT/(?<remaining>.*)'"
+                    replacement: "'/${remaining}'"
+            - id: r4
+              uri: "lb://SERVICE-VOITURE"
+              predicates:
+                - Path=/voitures/**
+            - id: r5
+              uri: "lb://SERVICE-VOITURE"
+              predicates:
+                - Path=/SERVICE-VOITURE/**
+              filters:
+                - name: RewritePath
+                  args:
+                    regexp: "'/SERVICE-VOITURE/(?<remaining>.*)'"
+                    replacement: "'/${remaining}'"
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: false
