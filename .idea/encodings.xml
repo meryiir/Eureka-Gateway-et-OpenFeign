@@ -3,5 +3,6 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/Client/Client/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/GateWay/GateWay/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Voiture/Voiture/src/main/java" charset="UTF-8" />
   </component>
 </project>
